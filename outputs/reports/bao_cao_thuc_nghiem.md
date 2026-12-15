@@ -45,6 +45,6 @@
 
 
 ## 7. Baseline khởi tạo (trước GridSearchCV; đánh giá bằng Train CV)
-- Logistic Regression mặc định: Macro F1 CV=0.0793; Accuracy CV=0.0806; 0.1 giây.
-- Random Forest mặc định: Macro F1 CV=0.0769; Accuracy CV=0.0773; 10.0 giây.
-- XGBoost mặc định: Macro F1 CV=0.0905; Accuracy CV=0.0909; 5.6 giây.
+- Logistic Regression mặc định: Macro F1 CV=0.0793; Accuracy CV=0.0806; 1.1 giây.
+- Random Forest mặc định: Macro F1 CV=0.0769; Accuracy CV=0.0773; 6.8 giây.
+- XGBoost mặc định: Macro F1 CV=0.0905; Accuracy CV=0.0909; 4.2 giây.

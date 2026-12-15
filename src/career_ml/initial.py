@@ -5,14 +5,16 @@ from sklearn.model_selection import cross_validate
 from .config import MODEL_NAMES,OUTPUT
 from .modeling import make_pipeline,make_cv
 
-
+# chạy baseline mặc định của 3 mô hình trên tập huấn luyện với cross-validation,chưa sử dụng Feature Selection, chưa thực hiện GridSearchCV.
 def run_initial_baselines(X_train,y_train,output=OUTPUT,jobs=2):
-    rows=[]
+    rows=[] # lưu trữ kết quả đánh giá của từng mô hình
     for name in MODEL_NAMES:
-        t=time.perf_counter()
-        pipeline=make_pipeline(X_train,name,"None")
+        t=time.perf_counter() # bắt đầu đo thời gian thực hiện
+        pipeline=make_pipeline(X_train,name,"None") # tạo pipeline với mô hình và phương pháp lựa chọn đặc trưng là "None"
+        # thực hiện cross-validation với 5-fold, đánh giá bằng F1 Macro và Accuracy
         scores=cross_validate(pipeline,X_train,y_train,cv=make_cv(),
-                              scoring={"f1_macro":"f1_macro","accuracy":"accuracy"},n_jobs=jobs)
+                              scoring={"f1_macro":"f1_macro","accuracy":"accuracy"},n_jobs=jobs) 
+        
         row={"model":name,"fs":"None","gridsearch":False,
              "cv_f1_macro":float(scores["test_f1_macro"].mean()),
              "std_cv_f1_macro":float(scores["test_f1_macro"].std()),

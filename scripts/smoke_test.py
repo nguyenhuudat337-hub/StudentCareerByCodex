@@ -2,7 +2,7 @@
 import numpy as np
 from career_ml.data import load_data,prepare_xy,split_data,audit_data
 from career_ml.modeling import make_pipeline,feature_names_after_fs
-
+# kiểm tra pipeline, label, proba trên tập nhỏ để đảm bảo rằng các bước tiền xử lý và mô hình hoạt động đúng mà không cần thực hiện đánh giá toàn diện.
 def main():
     data=load_data(); audit=audit_data(data)
     print("Rows:",len(data),"Classes:",len(audit["target_counts"]))
